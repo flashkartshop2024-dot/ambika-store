@@ -1,0 +1,684 @@
+{
+  "entities": {
+    "CustomerPublic": {
+      "title": "CustomerPublic",
+      "description": "Public customer account record without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "CustomerPrivate": {
+      "title": "CustomerPrivate",
+      "description": "Isolated customer PII profile and saved delivery address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "mobile": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]{0,20}$"
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s]{0,20}$"
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "area": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "pinCode": {
+          "type": "string",
+          "maxLength": 12,
+          "pattern": "^[0-9]{0,6}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Line item in an authenticated customer shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "variantLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "productId", "variantLabel", "quantity", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Store product category.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "slug", "active", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public storefront product listing without private cost or margin fields.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "subcategory": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dimensions": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "stock": {
+          "type": "integer"
+        },
+        "originalPrice": {
+          "type": "number"
+        },
+        "sellingPrice": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "newArrival": {
+          "type": "boolean"
+        },
+        "bestSeller": {
+          "type": "boolean"
+        },
+        "variants": {
+          "type": "array"
+        },
+        "images": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "title", "description", "category", "stock", "sellingPrice", "imageUrl", "active", "updatedAt"]
+    },
+    "ProductPricing": {
+      "title": "ProductPricing",
+      "description": "Private owner-only wholesale cost, packaging, operational cost, and profit margin.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "purchaseCost": {
+          "type": "number"
+        },
+        "packagingCost": {
+          "type": "number"
+        },
+        "operationalExpense": {
+          "type": "number"
+        },
+        "taxPercent": {
+          "type": "number"
+        },
+        "profitMarginPercent": {
+          "type": "number"
+        },
+        "netProfitPerUnit": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["productId", "purchaseCost", "packagingCost", "operationalExpense", "profitMarginPercent", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Store profile, location, delivery area, and delivery pricing configuration.",
+      "type": "object",
+      "properties": {
+        "configId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "storePhotoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "upiId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "upiPayeeName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "maxDeliveryDistanceKm": {
+          "type": "number"
+        },
+        "minOrderAmount": {
+          "type": "number"
+        },
+        "below100Charge": {
+          "type": "number"
+        },
+        "above100Charge": {
+          "type": "number"
+        },
+        "freeDeliveryThreshold": {
+          "type": "number"
+        },
+        "distantChargePerKm": {
+          "type": "number"
+        },
+        "estimatedDeliveryDays": {
+          "type": "integer"
+        },
+        "serviceablePinCodes": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["configId", "storeName", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with delivery address, payment state, and tracking status.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "mobile": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "area": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "pinCode": {
+          "type": "string",
+          "maxLength": 12,
+          "pattern": "^[0-9]{6}$"
+        },
+        "deliveryInstructions": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryCharge": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": [
+            "Payment Pending",
+            "Payment Processing",
+            "Payment Successful",
+            "Payment Failed",
+            "Payment Expired",
+            "Payment Verification Required"
+          ]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": [
+            "Order Placed",
+            "Payment Confirmed",
+            "Order Processing",
+            "Ready for Dispatch",
+            "Out for Delivery",
+            "Delivered",
+            "Cancelled",
+            "Failed"
+          ]
+        },
+        "expectedDeliveryDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "customerId",
+        "customerName",
+        "mobile",
+        "deliveryAddress",
+        "city",
+        "state",
+        "pinCode",
+        "items",
+        "subtotal",
+        "deliveryCharge",
+        "totalAmount",
+        "paymentStatus",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderStatusHistory": {
+      "title": "OrderStatusHistory",
+      "description": "Immutable timestamped status transition entry for an order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "status", "updatedBy", "timestamp"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment session metadata for an order.",
+      "type": "object",
+      "properties": {
+        "paymentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["paymentId", "orderId", "customerId", "amount", "status", "createdAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Server-verified payment transaction and UTR anti-replay log.",
+      "type": "object",
+      "properties": {
+        "txId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "verifiedByServer": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["txId", "orderId", "customerId", "amount", "status", "verifiedByServer", "createdAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "WhatsApp Business API notification dispatch audit entry.",
+      "type": "object",
+      "properties": {
+        "logId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventStatus": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["logId", "orderId", "customerId", "eventStatus", "deliveryStatus", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized shop administrator registry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CustomerPublic" },
+      "description": "Public non-PII user account metadata."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/CustomerPrivate" },
+      "description": "Private customer PII including phone numbers and saved delivery address."
+    },
+    "/users/{userId}/cart/{itemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Authenticated customer shopping cart items."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Store product categories managed by the owner."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public product catalogue without wholesale costs or profit margins."
+    },
+    "/productPricing/{productId}": {
+      "schema": { "$ref": "#/entities/ProductPricing" },
+      "description": "Admin-only internal purchase cost, packaging cost, expenses, and profit margin."
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Storefront metadata and delivery service area / pricing rules."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by customerId and admin role."
+    },
+    "/orders/{orderId}/statusHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/OrderStatusHistory" },
+      "description": "Timestamped order lifecycle status transitions."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment sessions linked to orders."
+    },
+    "/paymentTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Payment transaction verification records."
+    },
+    "/notificationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "WhatsApp Business notification delivery logs."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized Ambika Store owner/admin accounts."
+    }
+  }
+}
